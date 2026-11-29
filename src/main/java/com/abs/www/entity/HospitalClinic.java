@@ -1,4 +1,4 @@
-package com.abs.www.entity;
+package com.abs.www.Entity;
 import jakarta.persistence.*;
 @Entity
 @Table(name="hospital_clinic",schema="abs")
@@ -29,7 +29,7 @@ public class HospitalClinic {
 	public void setLocation(String location) {
 		this.location=location;
 	}
-	public void type(String type) {
+	public void setType(String type) {
 		this.type=type;
 	}
 	public void setStatus(String status) {

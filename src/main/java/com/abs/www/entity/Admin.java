@@ -1,4 +1,4 @@
-package com.abs.www.entity;
+package com.abs.www.Entity;
 import java.time.OffsetDateTime;
 
 import jakarta.persistence.Column;

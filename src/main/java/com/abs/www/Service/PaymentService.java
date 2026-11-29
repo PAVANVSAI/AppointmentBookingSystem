@@ -2,9 +2,12 @@ package com.abs.www.Service;
 
 import java.util.List;
 
-import com.abs.www.Repository.PaymentRepository;
-import com.abs.www.entity.Payment;
+import org.springframework.stereotype.Service;
 
+import com.abs.www.Entity.Payment;
+import com.abs.www.Repository.PaymentRepository;
+
+@Service
 public class PaymentService {
 	private final PaymentRepository pyr;
 	public PaymentService(PaymentRepository pyr) {

@@ -1,41 +1,18 @@
 package com.abs.www.dto.HospitalClinic;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
-
-public class HospitalClinicCreateRequest {
-	private String name;
-	private String address;
-	private String phone;
-	private String location;
-	private String type;
-	public void setName(String name) {
-		this.name=name;
-	}
-	public void setAddress(String address) {
-		this.address=address;
-	}
-	public void setPhone(String phone) {
-		this.phone=phone;
-	}
-	public void setLocation(String location) {
-		this.location=location;
-	}
-	public void type(String type) {
-		this.type=type;
-	}
-	public String getName() {
-		return name;
-	}
-	public String getPhone() {
-		return phone;
-	}
-	public String getLocation() {
-		return location;
-	}
-	public String getType() {
-		return type;
-	}
-	public String getAddress() {
-		return address;
-	}
-}
+public  record HospitalClinicCreateRequest(
+	@NotBlank(message="Name is required!")
+	String name,
+	@NotBlank(message="Address is required!")
+	String address,
+	@NotBlank(message="Phone is required!")
+	@Pattern(regexp = "^[6-9]\\d{9}$", message = "Phone number must be a valid 10-digit Indian mobile number.")
+	String phone,
+	@NotBlank(message="Location is required!")
+	String location,
+	@NotBlank(message="Type is required!")
+	String type
+) {}

@@ -8,6 +8,8 @@ public class AppointmentBookingSystemApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(AppointmentBookingSystemApplication.class, args);
+		System.out.println("Success,Move To Next");
+
 	}
 
 }

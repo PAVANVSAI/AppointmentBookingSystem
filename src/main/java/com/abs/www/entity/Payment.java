@@ -1,6 +1,7 @@
-package com.abs.www.entity;
+package com.abs.www.Entity;
 import java.math.BigDecimal;
-import java.time.OffsetDateTime;
+import java.time.LocalDate;
+
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -25,7 +26,7 @@ public class Payment {
 	@Column(name="transaction_reference",nullable=false)
 	private String transactionReference;
 	@Column(name="payment_date",nullable=false)
-	private OffsetDateTime paymentDate;
+	private LocalDate paymentDate;
 	public void setAppointmentId(Long appointmentId) {
 		this.appointmentId=appointmentId;
 	}
@@ -41,7 +42,7 @@ public class Payment {
 	public void setTransactionReference(String transactionReference) {
 		this.transactionReference=transactionReference;
 	}
-	public void setPaymentDate(OffsetDateTime paymentDate) {
+	public void setPaymentDate(LocalDate paymentDate) {
 		this.paymentDate=paymentDate;
 	}
 	public Long getPaymentId() {
@@ -62,7 +63,7 @@ public class Payment {
 	public String getTransactionReference() {
 		return transactionReference;
 	}
-	public OffsetDateTime getPaymentDate() {
+	public LocalDate getPaymentDate() {
 		return paymentDate;
 	}
 }

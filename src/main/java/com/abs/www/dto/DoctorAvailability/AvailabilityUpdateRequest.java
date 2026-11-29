@@ -1,29 +1,17 @@
 package com.abs.www.dto.DoctorAvailability;
-import jakarta.validation.constraints.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
-public class AvailabilityUpdateRequest {
+
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotNull;
+
+public record AvailabilityUpdateRequest(
+	@NotNull(message="Date is required!")
 	@FutureOrPresent(message="Date must be today or later!")
-	private OffsetDateTime date;
-	@AssertTrue(message = "Start time must be before end time")
-	private OffsetDateTime startTime;
-	private OffsetDateTime endTime;
-	public void setDate(OffsetDateTime date) {
-		this.date=date;
-	}
-	public void setStartTime(OffsetDateTime startTime) {
-		this.startTime=startTime;
-	}
-	public void setEndTime(OffsetDateTime endTime) {
-		this.endTime=endTime;
-	}
-	public OffsetDateTime getDate() {
-		return date;
-	}
-	public OffsetDateTime getStartTime() {
-		return startTime;
-	}
-	public OffsetDateTime getEndTime() {
-		return endTime;
-	}
-}
+	LocalDate date,
+	@NotNull(message="StartTime is required!")
+	LocalTime startTime,
+	@NotNull(message="EndTime is required!")
+	LocalTime endTime
+) {}

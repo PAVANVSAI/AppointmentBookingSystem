@@ -1,11 +1,8 @@
 package com.abs.www.dto.Appointment;
 
-public class AppointmentCancelRequest {
-	private String cancellationReason;
-	public void setCancellationReason(String cancellationReason) {
-		this.cancellationReason=cancellationReason;
-	}
-	public String getCancellationReason() {
-		return cancellationReason;
-	}
-}
+import jakarta.validation.constraints.NotBlank;
+
+public record AppointmentCancelRequest (
+	@NotBlank(message="Cancellation Reason is Required!")
+	String cancellationReason
+) {}

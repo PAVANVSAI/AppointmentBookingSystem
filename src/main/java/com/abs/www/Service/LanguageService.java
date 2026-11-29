@@ -1,9 +1,13 @@
 package com.abs.www.Service;
 
 import java.util.List;
-import com.abs.www.entity.*;
+
+import org.springframework.stereotype.Service;
+
+import com.abs.www.Entity.Language;
 import com.abs.www.Repository.LanguageRepository;
 
+@Service
 public class LanguageService {
 	private final LanguageRepository lr;
 	public LanguageService(LanguageRepository lr) {

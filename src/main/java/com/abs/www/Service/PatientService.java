@@ -1,14 +1,21 @@
 package com.abs.www.Service;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.stereotype.Service;
+
+import com.abs.www.Entity.Patient;
 import com.abs.www.Repository.PatientRepository;
-import com.abs.www.entity.Patient;
 
+@Service
 public class PatientService {
 	private final PatientRepository pr;
 	public PatientService(PatientRepository pr) {
 		this.pr=pr;
+	}
+	public Optional<Patient> findByEmail(String email) {
+		return pr.findByUser_Email(email);
 	}
 	public List<Patient> getAllPatient() {
 		return pr.findAll();

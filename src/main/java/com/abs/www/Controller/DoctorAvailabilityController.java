@@ -1,4 +1,4 @@
-package com.abs.www.Controller;
+package com.abs.www.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -12,8 +12,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.abs.www.Entity.DoctorAvailability;
 import com.abs.www.Service.DoctorAvailabilityService;
-import com.abs.www.entity.DoctorAvailability;
+import com.abs.www.dto.DoctorAvailability.AvailabilityCreateRequest;
+import com.abs.www.dto.DoctorAvailability.AvailabilityUpdateRequest;
+
+import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/doctoravailability")
 public class DoctorAvailabilityController {
@@ -21,8 +25,8 @@ public class DoctorAvailabilityController {
 	public DoctorAvailabilityController(DoctorAvailabilityService das) {
 		this.das=das;
 	}
-	@PostMapping() 
-	public ResponseEntity<DoctorAvailability> createSlot(@RequestBody DoctorAvailability d) {
+	@PostMapping()
+	public ResponseEntity<DoctorAvailability> createSlot(@Valid @RequestBody AvailabilityCreateRequest d) {
 		DoctorAvailability s=das.createDoctorAvailability(d);
 		return new ResponseEntity<>(s,HttpStatus.CREATED);
 	}
@@ -32,14 +36,9 @@ public class DoctorAvailabilityController {
 		return ResponseEntity.ok(da);
 	}
 	@PutMapping("/{id}")
-	public DoctorAvailability updateSlots(@PathVariable Long id,@RequestBody DoctorAvailability d) {
-		DoctorAvailability es=das.getDoctorAvailability(id);
-		es.setDoctorId(d.getDoctorId());
-		es.setDate(d.getDate());
-		es.setStartTime(d.getStartTime());
-		es.setEndTime(d.getEndTime());
-		es.setStatus(d.getStatus());
-		return das.createDoctorAvailability(es);
+	public DoctorAvailability updateSlots(@PathVariable Long id,@Valid @RequestBody AvailabilityUpdateRequest d) {
+		DoctorAvailability es=das.updateDoctorAvailability(id, d);
+		return es;
 	}
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteSlot(@PathVariable Long id) {

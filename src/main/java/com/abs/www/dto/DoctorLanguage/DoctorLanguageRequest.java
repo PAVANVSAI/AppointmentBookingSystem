@@ -1,11 +1,10 @@
 package com.abs.www.dto.DoctorLanguage;
 
-public class DoctorLanguageRequest {
-	private Long languageId;
-	public void setLanguageId(Long languageId) {
-		this.languageId=languageId;
-	}
-	public Long getLanguageId() {
-		return languageId;
-	}
-}
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public record DoctorLanguageRequest(
+	@NotNull(message="Name is required!")
+	@Positive(message="Id should be positive")
+	 Long languageId
+) {}

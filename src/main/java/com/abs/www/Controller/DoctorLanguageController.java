@@ -1,4 +1,6 @@
-package com.abs.www.Controller;
+package com.abs.www.controller;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -9,8 +11,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.abs.www.Entity.DoctorLanguage;
 import com.abs.www.Service.DoctorLanguageService;
-import com.abs.www.entity.DoctorLanguage;
+import com.abs.www.dto.DoctorLanguage.DoctorLanguageRequest;
+
+import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/doctorlanguage")
 public class DoctorLanguageController {
@@ -23,9 +28,14 @@ public class DoctorLanguageController {
 		DoctorLanguage dl=dls.getDoctorLanguage(id);
 		return ResponseEntity.ok(dl);
 	}
+	@GetMapping()
+	public ResponseEntity<List<DoctorLanguage>> viewAllDoctorsLanguage() {
+		List<DoctorLanguage> dl=dls.getLanguage();
+		return ResponseEntity.ok(dl);
+	}
 	@PostMapping()
-	public ResponseEntity<DoctorLanguage> addLanguage(@RequestBody DoctorLanguage d) {
-		DoctorLanguage dd=dls.createDoctorLanguage(d);
+	public ResponseEntity<DoctorLanguage> addLanguage(@Valid @RequestBody DoctorLanguageRequest d) {
+		DoctorLanguage dd=dls.addLanguage(d);
 		return new ResponseEntity<>(dd,HttpStatus.CREATED);
 	}
 	@DeleteMapping("/{id}")

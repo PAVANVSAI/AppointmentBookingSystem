@@ -2,15 +2,19 @@ package com.abs.www.Service;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.abs.www.Entity.Admin;
+import com.abs.www.Entity.Doctor;
+import com.abs.www.Entity.User;
+import com.abs.www.Exception.ResourceNotFoundException;
 import com.abs.www.Repository.AdminRepository;
 import com.abs.www.Repository.AppointmentRepository;
 import com.abs.www.Repository.DoctorRepository;
 import com.abs.www.Repository.HospitalClinicRepository;
 import com.abs.www.Repository.PatientRepository;
-import com.abs.www.entity.Admin;
+import com.abs.www.Repository.UserRepository;
 @Service
 public class AdminService {
 	private final AdminRepository ar;
@@ -18,12 +22,14 @@ public class AdminService {
 	private final DoctorRepository dr;
 	private final HospitalClinicRepository hr;
 	private final AppointmentRepository apr;
-	public AdminService(AdminRepository ar,PatientRepository pr,DoctorRepository dr,HospitalClinicRepository hr,AppointmentRepository apr) {
+	private final UserRepository ur;
+	public AdminService(AdminRepository ar,PatientRepository pr,DoctorRepository dr,HospitalClinicRepository hr,AppointmentRepository apr,UserRepository ur) {
 		this.ar=ar;
 		this.pr=pr;
 		this.dr=dr;
 		this.hr=hr;
 		this.apr=apr;
+		this.ur=ur;
 	}
 	public List<Admin> getAllAdmins() {
 		return ar.findAll();
@@ -48,5 +54,18 @@ public class AdminService {
 		count.put("hospitalCount",c3);
 		count.put("appointmentCount",c4);
 		return count;
+	}
+	@Transactional
+	public void getApproval(Long id) {
+		
+		Doctor d=dr.findById(id).orElseThrow(() ->new ResourceNotFoundException("Not Found!"));
+		if(!d.getStatus().equals("PENDING")) {
+			throw new IllegalStateException("Only pending doctor profiles can be approved. Current status: " + d.getStatus());
+		}
+		User user=d.getUser();
+		user.setEnabled(true);
+		d.setStatus("ACTIVE");
+		ur.save(user);
+		dr.save(d);
 	}
 }

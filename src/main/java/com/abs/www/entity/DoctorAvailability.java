@@ -1,5 +1,6 @@
-package com.abs.www.entity;
-import java.time.OffsetDateTime;
+package com.abs.www.Entity;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,23 +17,23 @@ public class DoctorAvailability {
 	@Column(name="doctor_id",nullable=false)
 	private Long doctorId;
 	@Column(name="date",nullable=false)
-	private OffsetDateTime date;
+	private LocalDate  date;
 	@Column(name="start_time",nullable=false)
-	private OffsetDateTime startTime;
+	private LocalTime  startTime;
 	@Column(name="end_time",nullable=false)
-	private OffsetDateTime endTime;
+	private LocalTime  endTime;
 	@Column(name="status",nullable=false)
 	private String status;
 	public void setDoctorId(Long doctorId) {
 		this.doctorId=doctorId;
 	}
-	public void setDate(OffsetDateTime date) {
+	public void setDate(LocalDate  date) {
 		this.date=date;
 	}
-	public void setStartTime(OffsetDateTime startTime) {
+	public void setStartTime(LocalTime  startTime) {
 		this.startTime=startTime;
 	}
-	public void setEndTime(OffsetDateTime endTime) {
+	public void setEndTime(LocalTime  endTime) {
 		this.endTime=endTime;
 	}
 	public void setStatus(String status) {
@@ -44,13 +45,13 @@ public class DoctorAvailability {
 	public Long getDoctorId() {
 		return doctorId;
 	}
-	public OffsetDateTime getDate() {
+	public LocalDate  getDate() {
 		return date;
 	}
-	public OffsetDateTime getStartTime() {
+	public LocalTime  getStartTime() {
 		return startTime;
 	}
-	public OffsetDateTime getEndTime() {
+	public LocalTime  getEndTime() {
 		return endTime;
 	}
 	public String getStatus() {

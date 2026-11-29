@@ -2,9 +2,12 @@ package com.abs.www.Service;
 
 import java.util.List;
 
-import com.abs.www.Repository.SpecializationRepository;
-import com.abs.www.entity.Specialization;
+import org.springframework.stereotype.Service;
 
+import com.abs.www.Entity.Specialization;
+import com.abs.www.Repository.SpecializationRepository;
+
+@Service
 public class SpecializationService {
 	private final SpecializationRepository sr;
 	public SpecializationService(SpecializationRepository sr) {

@@ -1,4 +1,4 @@
-package com.abs.www.entity;
+package com.abs.www.Entity;
 import jakarta.persistence.*;
 @Entity
 @Table(name="doctor_language",schema="abs")

@@ -1,31 +1,26 @@
-package com.abs.www.entity;
+package com.abs.www.Entity;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
 @Entity
 @Table(name="doctor",schema="abs")
 public class Doctor {
+	@OneToOne
+	@JoinColumn(name="user_id",unique=true)
+	private User user;
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	@Column(name="doctor_id")
 	private Long doctorId;
 	private String name;
-	@Column(name="email",nullable=false,unique=true)
-	private String email;
 	@Column(name="phone",nullable=false)
 	private String phone;
-	@Column(name="password",nullable=false,unique=true)
-	private String password;
 	@Column(name="qualification",nullable=false)
 	private String qualification;
 	@Column(name="experience",nullable=false)
-	private Long experience;
+	private Integer experience;
 	@Column(name="registration_no",nullable=false,unique=true)
 	private String registrationNo;
 	@Column(name="consultation_fee",nullable=false,precision=10,scale=2)
@@ -41,19 +36,13 @@ public class Doctor {
 	public void setName(String name) {
 		this.name=name;
 	}
-	public void setEmail(String email) {
-		this.email=email;
-	}
 	public void setPhone(String phone) {
 		this.phone=phone;
-	}
-	public void setPassword(String password) {
-		this.password=password;
 	}
 	public void setQualification(String qualification) {
 		this.qualification=qualification;
 	}
-	public void setExperience(Long experience) {
+	public void setExperience(Integer experience) {
 		this.experience=experience;
 	}
 	public void setRegistrationNo(String registrationNo) {
@@ -74,22 +63,19 @@ public class Doctor {
 	public void setCreatedAt(OffsetDateTime createdAt) {
 		this.createdAt=createdAt;
 	}
+	public void setUser(User user) {
+		this.user=user;
+	}
 	public String getName() {
 		return name;
-	}
-	public String getEmail() {
-		return email;
 	}
 	public String getPhone() {
 		return phone;
 	}
-	public String getPassword() {
-		return password;
-	}
 	public String getQualification() {
 		return qualification;
 	}
-	public Long getExperience() {
+	public Integer getExperience() {
 		return experience;
 	}
 	public String getRegistrationNo() {
@@ -109,6 +95,9 @@ public class Doctor {
 	}
 	public OffsetDateTime getCreatedAt() {
 		return createdAt;
+	}
+	public User getUser() {
+		return user;
 	}
 	public Long getDoctorId() {
 		return doctorId;
