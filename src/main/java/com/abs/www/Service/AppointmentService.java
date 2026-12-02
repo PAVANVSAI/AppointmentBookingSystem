@@ -54,7 +54,7 @@ public class AppointmentService {
 		if(!"AVAILABLE".equals(slot.getStatus())) {
 			throw new IllegalStateException("This availability slot is no longer available for booking.");
 		}
-		if (apr.existsByAvailabilityId(a.availabilityId())) {
+		if (apr.existsByAvailabilityIdAndStatusIn(a.availabilityId(),List.of(AppointmentStatus.BOOKED,AppointmentStatus.COMPLETED))) {
 			throw new IllegalStateException("An appointment has already been booked for this availability slot.");
 	    }
 		Appointment appointment = new Appointment();

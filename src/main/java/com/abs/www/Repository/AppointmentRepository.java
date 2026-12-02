@@ -11,5 +11,5 @@ public interface AppointmentRepository extends JpaRepository<Appointment,Long> {
 	List<Appointment> findByPatientId(Long patientId);
 	List<Appointment> findByAvailabilityId(Long availabilityId);
 	List<Appointment> findByStatus(AppointmentStatus Status);
-	boolean existsByAvailabilityId(Long availabilityId);
+	boolean existsByAvailabilityIdAndStatusIn(Long availabilityId,List<AppointmentStatus> statuses);
 }
